@@ -1,3 +1,4 @@
+import asyncio
 import os
 import re
 import threading
@@ -5,7 +6,7 @@ from flask import Flask
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, CommandHandler, ContextTypes, filters
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "8984908407:AAHv0WC1yJLClIVpssPkjbR1SBGJ_p2vOno")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
 PORT = int(os.getenv("PORT", "10000"))
 
 PAYMENT_NUMBER = "09799065378"
@@ -69,6 +70,10 @@ async def auto_payment_reply(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
 
 def main():
+    # Python 3.14+ MainThread event loop fix
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+
     # Web server ကို background thread မှာ run မယ်
     threading.Thread(target=run_web_server, daemon=True).start()
 
