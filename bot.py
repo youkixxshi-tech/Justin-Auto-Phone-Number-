@@ -5,7 +5,7 @@ from flask import Flask
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, CommandHandler, ContextTypes, filters
 
-BOT_TOKEN = os.getenv("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "8984908407:AAHv0WC1yJLClIVpssPkjbR1SBGJ_p2vOno")
 PORT = int(os.getenv("PORT", "10000"))
 
 PAYMENT_NUMBER = "09799065378"
